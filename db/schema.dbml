@@ -1,0 +1,17 @@
+Table urls {
+    id SERIAL [primary key]
+    long_url text [not null]
+    short_code varchar [unique, not null]
+    expires_at timestampz
+    created_at timestampz [default: `now()`, not null]
+}
+
+Table clicks {
+    id bigint [primary key]
+    url_id integer [not null]
+    metadata jsonb [not null]
+    clicked_at timestampz [default: `now()`, not null]
+}
+
+Ref: urls.id <? clicks.url_id
+// UNA URL PUEDE TENER MUCHOS CLICKS
